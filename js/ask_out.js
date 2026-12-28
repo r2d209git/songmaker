@@ -64,6 +64,6 @@
   /* 클로드 페이지를 두고 쓴 말을 여기에 맞게 바꾼다 */
   for (const b of document.querySelectorAll('#s-fix [data-go=ver],#vask')) txt(b, b.textContent.replace('클로드', 'AI'));
   for (const i of ['nomic', 'snomic']) { const p = $(i).querySelector('p'); p.textContent = p.textContent.replace('클로드 앱 안이라면', '다른 앱 안에서 열었다면'); }
-  $('wuse').hidden = true; panel($('wuse')); panel($('vmake').querySelector('p')); $('vmake').querySelector('p').hidden = true; addEventListener('storage', panels);
+  for (const p of [$('wuse'), $('vmake').querySelector('p')]) { p.hidden = true; panel(p); } addEventListener('storage', panels);
   return { json: (p, o) => way() === 'paste' ? paste(p, o) : direct(p, o), resume, get way() { return way(); } };
 })();
