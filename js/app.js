@@ -2,7 +2,9 @@
    다른 화면(두 버전, 가사, 노래, 완성)은 각자 파일에서 SM.app.screen()으로 끼워 넣는다. */
 {
 const { pitch: P, compose: C, sets: SETS, engine: E, store: DB, mic: MIC, ui: U } = SM, { $, $$, el, txt, press, say, key, row, busy, fail } = U;
-const LINK = 'https://claude.ai/artifact/PNBTWPQqswAgzAKuZNSSdb', GN = SM.genres, GL = GN.list, FAV = GL.city.set;
+/* 주소 복사: 지금 연 주소. 클로드 페이지는 틀 안의 주소가 따로라서 페이지 주소를 적어 둔다. 공개 레포에는 HOME을 빈 글로 올린다 */
+const HOME = '';
+const LINK = HOME && !SM.ask.out ? HOME : location.origin + location.pathname, GN = SM.genres, GL = GN.list, FAV = GL.city.set;
 /** 새 곡에 쓸 장르. 고르기 전까지는 시티팝 */
 const newGenre = () => { const g = DB.pref.get('genre', 'city'); return GL[g] ? g : 'city'; };
 let ctx = null, song = null, pcm = null, step = 'home', sel = -1, undo = [], rec = null, player = null, arrs = {}, prev = null, raf = 0, moods = new Set();
@@ -75,7 +77,7 @@ async function make(x, sr, o, to = 'fix') {
   pcm = { x, sr }; undo = []; sel = -1; arrs = {}; derive(true); const i = new Int16Array(x.length); for (let k = 0; k < i.length; k++) i[k] = Math.max(-1, Math.min(1, x[k])) * 32767;
   await DB.audio.put({ id: song.id, sr, x: i }); save(); busy(''); go(to);
 }
-/** 제작 기록: 무엇을 누가(me 사람, claude, app) 했는지. 같은 일이 이어지면 시각만 고친다 */
+/** 제작 기록: 무엇을 누가(me 사람, claude, ai 클로드 페이지 밖의 AI, app) 했는지. 같은 일이 이어지면 시각만 고친다 */
 function note(by, what) { const L = song.log ??= [], l = L.at(-1); if (l && l.by === by && l.what === what) l.at = Date.now(); else L.push({ at: Date.now(), by, what }); if (L.length > 400) L.splice(1, 1); }
 /** 처음 읽은 음에서 조성과 칸을 다시 계산. 직접 고친 음은 건드리지 않는다 */
 function derive(fresh) {
@@ -199,7 +201,7 @@ function drawPlay() {
   const S = SETS[song.set], a = arrOf(song.set); if (drawPlay.set !== song.set || drawPlay.id !== song.id) { drawPlay.set = song.set; drawPlay.id = song.id; opened = solo = null; pickWas = {}; $('hero').style.backgroundImage = `linear-gradient(#0000 30%,#0b1110e8),${U.pic(song.set)}`; requestAnimationFrame(() => { const l = $('sets'), b = l.querySelector('[aria-pressed=true]'); if (b) l.scrollTop = b.offsetTop - l.offsetTop - 100; }); }
   say('setname', S.name); say('setfeel', S.feel); genres($('gens'), GN.of(song.set), useGenre); say('gfeel', `${GL[GN.of(song.set)].name}: ${GL[GN.of(song.set)].feel}.`); drawSets(); drawMix();
   $('bars').replaceChildren(...a.sections.map(s => { const b = el('button', '', s.name); b.style.flex = `${s.l} 1 0`; b.dataset.s = s.s; b.onclick = () => { if (player?.on) player.seek(s.s); else start(s.s); }; return b; }));
-  $('pnext').replaceChildren(row({ name: '멜로디', tag: !song.dev ? '클로드와 발전시켜 비교하기' : offGenre() ? GL[song.dev.genre].name + '에 맞춰 쓴 버전이 있어요' : SM.ver.NAME[song.mel] || '두 버전 중 고르기' }, () => go('ver')), row({ name: '악기별 소리', tag: (n => n ? `${n}개 바꿈` : '번호로 골라 바꾸기')(Object.keys(picksOf(song.set)).length) }, () => $('voicesh').scrollIntoView({ behavior: 'smooth', block: 'start' })), ...(refit() ? [row({ name: '가사', tag: refit() }, () => go('words'))] : [])); $$('#forms button').forEach(b => { press(b, b.dataset.f === (song.form || 'full')); b.onclick = () => { song.form = b.dataset.f; remake(''); }; });
+  $('pnext').replaceChildren(row({ name: '멜로디', tag: !song.dev ? SM.ask.name + '와 발전시켜 비교하기' : offGenre() ? GL[song.dev.genre].name + '에 맞춰 쓴 버전이 있어요' : SM.ver.NAME[song.mel] || '두 버전 중 고르기' }, () => go('ver')), row({ name: '악기별 소리', tag: (n => n ? `${n}개 바꿈` : '번호로 골라 바꾸기')(Object.keys(picksOf(song.set)).length) }, () => $('voicesh').scrollIntoView({ behavior: 'smooth', block: 'start' })), ...(refit() ? [row({ name: '가사', tag: refit() }, () => go('words'))] : [])); $$('#forms button').forEach(b => { press(b, b.dataset.f === (song.form || 'full')); b.onclick = () => { song.form = b.dataset.f; remake(''); }; });
   say('fmsg', song.form === 'short' ? '1절과 후렴까지만 연주해요.' : '2절과 마지막 후렴까지 연주해요.'); $('pbpm').value = song.bpm; say('pbv', Math.round(song.bpm)); drawSetMsg(); A.drawChange(); head(); report();
 }
 /** 세트를 바꾸면 무엇에서 무엇으로, 어떤 악기 소리가 달라졌는지 목록 바로 아래에 보여 준다 */

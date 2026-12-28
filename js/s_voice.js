@@ -57,7 +57,7 @@
   async function read(todo) {
     if (rd) return; const c = A.AC(); A.stopAll(); hush(); rd = { todo, at: 0, clips: {}, buf: [], n: 0, on: false, quiet: 0, len: 0, floor: .004, hot: 0 }; const me = rd; draw(); show(); say('svrs', '마이크를 켜고 있어요.'); scrollTo({ top: 0 });
     let mic, awake; try { awake = await navigator.wakeLock?.request('screen'); } catch {}
-    try { mic = await M.capture(c, { max: 1e6, keep: false, onlevel: (p, x) => { vu.set(p); if (rd === me && me.live) chunk(me, x, c.sampleRate); } }); if (mic.dead) throw new Error('dead'); } catch (e) { awake?.release?.(); console.error(e); rd = null; draw(); $('svbad').replaceChildren(el('p', '', e.name === 'NotFoundError' ? '마이크를 찾지 못했어요.' : '마이크를 켜지 못했어요. 방금 허용을 누르셨다면 한 번 더 눌러 주세요. 클로드 앱 안이라면 아래 주소를 복사해 크롬에서 열어 주세요.'), key('주소 복사', e => { const b = e.currentTarget; navigator.clipboard.writeText(A.LINK).then(() => U.copied(b)).catch(() => {}); })); return; }
+    try { mic = await M.capture(c, { max: 1e6, keep: false, onlevel: (p, x) => { vu.set(p); if (rd === me && me.live) chunk(me, x, c.sampleRate); } }); if (mic.dead) throw new Error('dead'); } catch (e) { awake?.release?.(); console.error(e); rd = null; draw(); $('svbad').replaceChildren(el('p', '', e.name === 'NotFoundError' ? '마이크를 찾지 못했어요.' : '마이크를 켜지 못했어요. 방금 허용을 누르셨다면 한 번 더 눌러 주세요. ' + (SM.ask.out ? '다른 앱 안에서 열었다면' : '클로드 앱 안이라면') + ' 아래 주소를 복사해 크롬에서 열어 주세요.'), key('주소 복사', e => { const b = e.currentTarget; navigator.clipboard.writeText(A.LINK).then(() => U.copied(b)).catch(() => {}); })); return; }
     if (rd !== me) { mic.stop(); awake?.release?.(); return; } me.mic = mic; me.awake = awake; A.locked = true; me.live = true; say('svrs', '평소 말하듯 또박또박 읽으세요. 다 읽고 잠깐 멈추면 다음 문장이 나와요.');
   }
   /** 들어온 소리에서 말이 시작되고 끝난 곳을 찾는다 */

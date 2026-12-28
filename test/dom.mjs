@@ -1,0 +1,26 @@
+// 브라우저 없이 앱 전체를 jsdom에서 연다(모양과 소리는 못 보고, 화면의 글과 단추, 저장, 부탁 흐름만 본다). NODE_MODULES에 jsdom이 있어야 한다
+import http from 'http';import fs from 'fs';import path from 'path';import vm from 'vm';import {createRequire} from 'module';const {JSDOM,VirtualConsole,CookieJar}=createRequire((process.env.JSDOM_AT||'/tmp/t')+'/')('jsdom');
+const M=JSON.parse(fs.readFileSync(new URL('./melodies.json',import.meta.url)));export const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+export const until=async(f,what,ms=15000)=>{const t=Date.now();for(;;){const v=await f();if(v)return v;if(Date.now()-t>ms)throw new Error('안 됨: '+what);await sleep(20)}};
+/** 시험용 AI: fake.js의 답을 빌려 쓴다 */
+export function fakeAI(){const w={};vm.runInNewContext(fs.readFileSync(new URL('./fake.js',import.meta.url),'utf8'),{window:w,setTimeout,console});return{ask:async q=>JSON.parse(JSON.stringify(await(await w.claude.use('sample')).json(q))),set:w.__fake,asks:w.__asks}}
+export const song=(o={})=>{const m=M.city,N=m.notes.map(([s,l,p],i)=>({id:i,s,l,p}));return{id:'s1',at:1,name:'시험 곡',src:'sample',rbpm:100,bpm:100,t0:0,raw:N.map(n=>({t:n.s*.15,d:n.l*.15,p:n.p,m:n.p,c:1})),curve:[],hop:.01,set:'drive',v:2,seed:1,harm:0,lv:{},log:[],amp:1,key:m.key,cands:[],auto:N,notes:N.map(n=>({...n})),gone:0,...o}};
+export async function open({claude,fetch:F,store={},session={},base='/songmaker/',songs=[song()],root=process.env.ROOT||'/tmp/song-app',at={step:'words',id:'s1'}}={}){
+ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);if(!u.startsWith(base)){r.writeHead(404);return r.end()}const f=path.join(root,u.slice(base.length)||'index.html');fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0);await new Promise(r=>srv.once('listening',r));
+ const url=`http://localhost:${srv.address().port}${base}`,log=[],vc=new VirtualConsole(),clip={t:''},calls=[];for(const k of['error','warn','log','info'])vc.on(k,(...a)=>log.push([k,a.map(x=>x?.stack||(typeof x==='object'?JSON.stringify(x):String(x))).join(' ')]));vc.on('jsdomError',e=>/Not implemented|Could not load (link|img)|fonts/.test(e.message)||log.push(['jsdom',e.message+(e.cause?.stack||'')]));
+ const html=fs.readFileSync(root+'/index.html','utf8').replace(/<link rel="(stylesheet|preconnect)"[^>]*>/g,'');
+ const node=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:k==='currentTime'?0:k==='state'?'running':k==='sampleRate'?48000:node,apply:()=>node,construct:()=>node,set:()=>true});
+ const d=new JSDOM(html,{url,runScripts:'dangerously',resources:'usable',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
+  Object.assign(w,{structuredClone:o=>w.JSON.parse(JSON.stringify(o)),TextDecoder,TextEncoder,scrollTo(){},matchMedia:()=>({matches:false,addEventListener(){}}),AudioContext:function(){return node},OfflineAudioContext:function(){return node},AudioWorkletNode:function(){return node},ResizeObserver:class{observe(){}disconnect(){}},CSS:{escape:x=>x}});
+  w.HTMLCanvasElement.prototype.getContext=()=>node;w.Element.prototype.scrollIntoView=()=>{};
+  Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>{if(clip.deny)throw new Error('deny');clip.t=t},readText:async()=>{if(clip.deny)throw new Error('deny');return clip.t}},configurable:true});
+  w.fetch=async(u,o={})=>{calls.push({url:String(u),...o});if(/^https:/.test(String(u))){if(!F)throw new w.TypeError('net');return F(String(u),o,w)}return fetch(new URL(u,url),o)};
+  for(const k in store)w.localStorage.setItem(k,typeof store[k]==='string'?store[k]:JSON.stringify(store[k]));for(const k in session)w.sessionStorage.setItem(k,JSON.stringify(session[k]));if(at)w.localStorage.setItem('song-app.at',JSON.stringify(at));if(claude)w.claude=claude;
+  w.__songs=songs;w.addEventListener('DOMContentLoaded',()=>{});let real;Object.defineProperty(w,'indexedDB',{get(){throw new Error('no idb')}});
+ }});const w=d.window;
+ await until(()=>w.APP&&w.document.readyState==='complete','앱 열기');for(const s of songs)await w.eval('SM').store.songs.put(w.JSON.parse(JSON.stringify(s)));if(songs.length&&at)await w.eval('SM').app.openSong(at.id,at.step);await sleep(30);
+ const $=i=>w.document.getElementById(i),q=(s,t)=>[...w.document.querySelectorAll(s)].find(b=>!b.closest('[hidden]')&&(!t||b.textContent.includes(t)));
+ return{w,SM:w.eval('SM'),$,q,clip,calls,log,url,click:(s,t)=>{const b=s.startsWith('#')&&!t?w.document.querySelector(s):q(s,t);if(!b)throw new Error('단추 없음: '+s+' '+t);if(b.disabled)throw new Error('눌리지 않는 단추: '+s+' '+t);b.click();return b},type:(e,v)=>{e.value=v;e.dispatchEvent(new w.Event('input',{bubbles:true}))},end(){w.close();srv.close()}}}
+/** 흘려 주는 답(SSE). 조각을 글자 중간에서도 끊는다 */
+export function sse(events,{cut=7,ok=true,status=200,hang}={}){const all=new TextEncoder().encode(events.map(e=>typeof e==='string'?e:(e.type?`event: ${e.type}\n`:'')+`data: ${JSON.stringify(e)}\n\n`).join(''));let i=0;return{ok,status,body:{getReader:()=>({read:async()=>{if(i>=all.length){if(hang)return new Promise(()=>{});return{done:true}}const v=all.slice(i,i+cut);i+=cut;return{done:false,value:v}}})}}}
+export const bad=(status,body)=>({ok:false,status,json:async()=>body});

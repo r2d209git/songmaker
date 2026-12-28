@@ -42,6 +42,9 @@ Reply with only this JSON, no other text:
 {"note":"한국어 한 문장으로 무엇을 어떻게 발전시켰는지, 음악 용어 없이","verse":[[0,4,60]],${parts.includes('p') ? '"bridge":[[0,4,60]],' : ''}"chorus":[[0,4,60]],"verseChords":[${tri ? '"Am","F"' : '"Am9","D9sus4 D13"'}],${parts.includes('p') ? '"bridgeChords":[],' : ''}"chorusChords":[]}`;
   }
 
+  /** 붙여 넣은 글에서 찾은 JSON이 멜로디 답인가. 부탁글에 든 보기(음 하나)는 답이 아니다 */
+  const fits = r => [r?.verse, r?.chorus].every(a => Array.isArray(a) && a.length > 2);
+
   /** 화음 이름 → 앱의 화음. 못 읽으면 null */
   function chord(t, tri) {
     const m = /^([A-Ga-g])([#♯b♭]?)(.*)$/.exec(String(t).trim()); if (!m) return null; const r = mod({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1].toUpperCase()] + (m[2] === '' ? 0 : '#♯'.includes(m[2]) ? 1 : -1));
@@ -105,5 +108,5 @@ Reply with only this JSON, no other text:
     const g = song.dev.prog || {}; return { notes: L.flatMap((o, i) => o.map(n => ({ s: n.s + i * B, l: n.l, p: n.p }))), prog: mode === 'mix' ? { c: g.c } : g };
   }
   const sig = song => song.notes.map(n => [n.s, n.l, n.p].join()).join(' ') + song.key.root + song.key.mode;
-  return { base, range, prompt, check, rule, pick, sig, chord, chords };
+  return { base, range, prompt, fits, check, rule, pick, sig, chord, chords };
 })();

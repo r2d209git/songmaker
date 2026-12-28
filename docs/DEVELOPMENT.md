@@ -21,7 +21,8 @@
 | js/ui.js, studio.css, img/ | 조정실 모습의 부품과 그림. 원본은 song-app-design/v2 | |
 | js/dev.js, s_ver.js | 발전 멜로디 부탁글, 검사, 폰 안 규칙, 가린 비교. 결과는 song.dev, 고른 쪽은 song.mel | |
 | js/words.js, s_words.js | 줄 나누기, 글자 수, 가사 부탁글. own:true인 줄은 절대 덮어쓰지 않는다 | |
-| js/ask.js | 클로드 부탁(sample). 오류 안내글 | PWA로 옮기면 이 파일을 바꾼다 |
+| js/ask.js | 부탁의 입구. 클로드 페이지에서는 클로드(sample), 그 밖에서는 ask_out.js로 넘긴다. `SM.ask.out`이 밖인지, `SM.ask.name`이 화면의 이름(클로드/AI), `SM.ask.by`가 기록의 이름(claude/ai) | 그대로 |
+| js/ai.js, ask_out.js | 클로드 페이지 밖에서 부탁하기: 답 읽기, 회사별 호출, 키 두는 곳(ai.js, 화면 모름)과 붙여넣기 창, 키 창, 방법 고르기(ask_out.js) | 아래 절 |
 | js/s_sing.js, stems.js | 한 줄씩 녹음, 줄마다 여러 녹음(song.takes[줄].pick/list). take.src가 mic이면 직접 부른 것. AI 노래는 다른 src로 넣으면 된다 | 4단계 |
 | js/tune.js, tuner.js | 목소리 다듬기(음 짝짓기, 음정·박자 보정, 잡음·치찰음). 워커 | |
 | js/vox.js, master.js | 목소리 소리 길과 크기 기준 BASE, 전체 크기 맞춤(-14 LUFS, 최고 -1.2 dBTP) | |
@@ -70,3 +71,18 @@
 - 공개할 때 주의: 클로드 페이지는 .bin 파일을 공개 링크 손님에게 주지 않는다. 남에게 열 때는 다른 곳에 올리거나 방법을 바꿔야 한다.
 - 화면 요소 이름은 모두 sv로 시작한다(s_ver.js가 v로 시작하는 이름을 쓴다).
 - 만드는 도구: tools/singer/(tts.py 문장 읽히기, prior.py 처음 값, bake.js 가수 굽기, pre.js+pre.py 미리 듣기, fp16.py 보코더 줄이기, js_ev.py·mos.py·asrw.py 재기, mem.mjs 메모리). 시험: test/singer.mjs(FEW=1이면 두 줄만), sample.mjs(가짜 마이크로 읽기), sample_quick.mjs, singer_save.mjs(섞기, 앨범 표식, 작업 파일), sandbox_voice.mjs [worker].
+
+## GitHub 주소에서 AI에게 부탁하기 (Dec 28)
+- 밖인지 보는 법: `window.claude`가 없고 주소나 바깥 틀이 클로드의 것이 아닐 때(ask.js의 out). 이때 state는 'out'이고, 클로드 페이지에서는 ask_out.js가 아무 요소도 만들지 않으며 부탁하는 길, 말, 기록이 예전과 같다.
+- 방법은 가사 화면과 두 버전 화면의 `.askway`에서 고른다(pref `ai.way`: paste 기본, key). 둘 다 `SM.ask.json(prompt, {fits, keys, what, again, note})`로 부른다. fits는 쓸 수 있는 답인지, keys는 가사의 줄 이름, what은 안내글의 이름, again은 화면이 다시 열렸을 때 다시 할 일.
+- 붙여넣기: 답에 코드 칸, 설명, 함께 붙은 부탁글, 둥근 따옴표, 끝 쉼표가 있어도 읽는다. 여러 개면 마지막 것. 가사는 JSON이 깨졌어도 `줄 이름: 가사` 꼴이면 줄마다 건진다. 가사는 맞는 줄부터 넣고 '글자 수가 안 맞는 N줄만 다시 부탁하기'로 이어 간다. 멜로디는 검사에 걸리면 고칠 곳을 적은 글로 창을 다시 띄우고, 다 될 때까지 곡에 넣지 않는다. 다른 앱에 다녀오는 사이 화면이 비워지면 sessionStorage `song-app.asking`(1시간)을 보고 같은 창을 띄운다.
+- 내 키: 한 번에 되고, 검사에 걸리면 저절로 한 번 더 부탁한다. 답은 흘려 받는다(SSE). 150초 동안 아무것도 안 오면 멈춘다.
+- 키 두는 곳: 기본은 이 화면의 기억(새로 고치면 사라짐). '이 브라우저에 기억하기'를 고른 때만 localStorage `song-app-keys`. github.io의 한 계정 아래 페이지들은 origin이 같아서 서로의 localStorage를 읽을 수 있다. 암호로 감싸도 푸는 열쇠가 같은 곳에 있어 막지 못하므로 하지 않고, 화면에서 알린다. 키는 고른 회사로 보내는 요청 머리글에만 들어간다. 회사가 보낸 오류 글에는 키 일부가 들어 있을 수 있어 화면과 콘솔에 옮기지 않는다(번호와 종류만 봄). 다른 회사 키는 앞 글자로 막고, 요청이 다른 주소로 넘겨지면 멈춘다(redirect: error).
+- 회사별 근거(Dec 28에 읽음). 셋 다 키를 웹페이지 코드에 넣는 것을 권하지 않는다. 여기서는 쓰는 사람이 자기 키를 자기 브라우저에 넣는다.
+  - 클로드: platform.claude.com/docs/en/manage-claude/authentication 의 Browser-based applications. `anthropic-dangerous-direct-browser-access: true` 머리글이 있어야 하고, 회사 설정(Legacy ZDR, HIPAA)에 따라 401로 막힌다. 모델 claude-opus-5-6(기본), claude-sonnet-5-6, claude-haiku-5-5. 거절 때 다른 모델로 넘기는 베타 fallbacks는 넣지 않았다.
+  - 제미나이: ai.google.dev/gemini-api/docs/generate-content/text-generation, /api-key, /pricing, /generate-content/api-errors(문서 사본은 11월 초 것). 키는 `x-goog-api-key` 머리글로. 문서에 브라우저 이야기는 없지만 미리 묻기(OPTIONS)가 허용으로 답했다. 모델 gemini-3.8-flash(기본), gemini-3.5-flash-lite. 무료 한도가 있고, 무료로 보낸 글은 구글이 제품 개선에 쓴다.
+  - OpenAI: 공식 라이브러리 openai-node의 README와 docs/authentication.md(dangerouslyAllowBrowser), developers.openai.com의 models, error-codes. Responses API에 `store: false`. 모델 gpt-6.2-sol(기본), gpt-6-luna.
+  - 가짜 키로 클로드와 제미나이에 보내 보니 브라우저가 읽을 수 있는 오류(401, 400 API_KEY_INVALID)가 왔다.
+- 모델이 없어지면 404가 오고 다른 모델을 고르라고 안내한다. ai.js의 models만 고치면 된다.
+- 주소 복사: 밖에서는 지금 연 주소, 클로드 페이지에서는 적어 둔 페이지 주소(app.js의 HOME, 이 레포에는 빈 글).
+- 시험: test/ask_out.mjs(브라우저 없이 jsdom으로 앱 전체를 열어 가짜 답과 붙인 글로 흐름을 본다. 준비: `npm i jsdom`을 한 폴더에서 하고 `JSDOM_AT=그 폴더`). dom.mjs가 공통 도구다. 모양과 소리는 못 본다.
