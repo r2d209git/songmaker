@@ -1,0 +1,2 @@
+const fs=require('fs');require('../sounds/bank.js');require('../sounds/bank2.js');require('../sounds/bank3.js');require('../sounds/bank4.js');require('../sounds/bank5.js');require('../js/pitch.js');require('../js/compose.js');require('../js/genres.js');require('../js/sets.js');require('../js/voices.js');require('../js/trend.js');
+for(const k in SM.sets){const f=new Set();for(const p in SM.sets[k].parts)for(const x of SM.voices[SM.sets[k].voices[p]].load)f.add(x);console.log(k,[...f].reduce((a,x)=>a+fs.statSync(__dirname+'/../sounds/'+SM.bank[x].file).size,0)/1e6)}

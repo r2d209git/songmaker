@@ -1,0 +1,132 @@
+악기 소리 출처와 사용 조건 / Sound sources and licences
+
+모든 녹음은 이 페이지에서 쓰려고 필요한 음만 골라 자르고, 크기와 음정을 맞추고, 줄이고, MP3로 바꿨습니다.
+All recordings were changed: selected, trimmed, level and pitch matched, some reduced to mono, and encoded to MP3.
+
+[bank2.js의 파일 / files listed in bank2.js]
+
+rhodes.mp3
+  jRhodes3d - https://github.com/sfzinstruments/jlearman.jRhodes3d
+  Jeff Learman. Samples: Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
+wurli.mp3
+  GregSullivan.E-Pianos - https://github.com/sfzinstruments/GregSullivan.E-Pianos
+  Greg Sullivan. Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/)
+txfm.mp3, vibes.mp3, kitC.mp3 and some hand percussion
+  VCSL - https://github.com/sgossner/VCSL (CC0)
+grand.mp3
+  Splendid Grand Piano, AKAI (public domain)
+jbass.mp3, fbass.mp3, agtr.mp3
+  Karoryfer Samples: Growlybass, Pastabass, Shinyguitar - https://github.com/sfzinstruments (CC0)
+strat.mp3
+  FreePats electric-guitar-FSBS-clean - https://github.com/freepats (CC0)
+vsec.mp3, rbrass.mp3, flute.mp3, ubass.mp3
+  VSCO 2 Community Edition - https://github.com/sgossner/VSCO-2-CE (CC0)
+kitS.mp3
+  SM Drums (listed as public domain by sfzinstruments)
+kitR.mp3, kitL.mp3
+  Virtuosity Drums - https://github.com/sfzinstruments/virtuosity_drums (CC0)
+kitM.mp3, kit8.mp3
+  smpldsnds/drum-machines - https://github.com/smpldsnds/drum-machines (its README calls them public domain samples)
+
+[bank5.js의 파일 / files listed in bank5.js]
+
+marim.mp3, kalim.mp3, saxo.mp3, and the conga, woodblock, agogo, shaker, tambourine and clap sounds inside kitU, kitH, kitT, kitJ, kitA and kitF
+  VCSL (Marimba; Kalimba, Kenya; Tenor Saxophone; Conga; Woodblock; Agogo Bells and others) - https://github.com/sgossner/VCSL (CC0)
+kitJ.mp3
+  SM Drums, played faster and saturated (listed as public domain by sfzinstruments)
+crash and tom sounds in kitU, kitH, kitT, kitJ, kitA, kitF and kitX
+  smpldsnds/drum-machines (its README calls them public domain samples)
+kitU.mp3, kitH.mp3, kitT.mp3, kitA.mp3, kitF.mp3, kitX.mp3 (the other drums), logd.mp3, orgb.mp3, reese.mp3, warp.mp3, s808.mp3, dstab.mp3, horg.mp3, rave.mp3, ragep.mp3, acid.mp3, cowb.mp3, bellt.mp3, chop.mp3, choir.mp3, whis.mp3
+  synthesised for this page (no voice of a real person is used)
+
+[bank4.js의 파일 / files listed in bank4.js]
+
+rwallL.mp3, rwallR.mp3, rheavyL.mp3, rheavyR.mp3, rcrunchL.mp3, rcrunchR.mp3, rlead.mp3
+  "Geoff's Guitar DI" by Geoffrey Waggott, licensed under CC BY 4.0
+    https://github.com/gwaggott/geoffs-guitar-di  -  https://creativecommons.org/licenses/by/4.0/
+    Changed: single notes were retuned, stacked into chords, played through models of guitar pedals, amplifiers and speakers, cut and converted to MP3.
+  rwallR and rcrunchR also use: FreePats Electric Guitar FSBS-direct (CC0)
+    https://github.com/freepats/electric-guitar-FSBS-direct
+  The amplifier and pedal models used to make them (captures by "Phillipe P") come from
+    https://github.com/pelennor2170/NAM_models (GPL-3.0), made with Neural Amp Modeler. The models themselves are not included on this page.
+
+[bank3.js의 파일 / files listed in bank3.js]
+
+egtr.mp3, pmute.mp3 (pmute is processed from the same notes)
+  Karoryfer Samples: Emilyguitar - https://github.com/sfzinstruments/karoryfer.emilyguitar (CC0)
+pbass.mp3
+  Karoryfer Samples: Pastabass (picked) - https://github.com/sfzinstruments/karoryfer.pastabass (CC0)
+kitB.mp3
+  Karoryfer Samples: Big Rusty Drums - https://github.com/sfzinstruments/karoryfer.big-rusty-drums (CC0), hand percussion from VCSL (CC0)
+kitP.mp3, kitD.mp3
+  SM Drums (listed as public domain by sfzinstruments), VCSL (CC0), smpldsnds/drum-machines (its README calls them public domain samples), and kick, clap and snare sounds synthesised for this page
+ssaw.mp3, pluck.mp3, hook.mp3
+  synthesised for this page
+
+[bank.js의 파일 / files listed in bank.js]
+
+This package was debianised by Thorsten Glaser <tg@mirbsd.de> on
+Mon, 05 Mar 2018 02:28:13 +0100.
+
+MuseScore_General_HQ was downloaded via a shared hyperlink from:
+https://drive.google.com/file/d/1jYQzQph0713z1ZP0swFmfAKn9neWX0z0/view?usp=sharing&ts=61550214
+
+The original distribution was a PKZIP archive, repacked for Debian.
+During repacking, the precompiled *.sf3 file was excluded, and the
+FAT filesystem-originating executable bits were dropped from all files.
+
+Licence:
+
+MuseScore_General_HQ SoundFont (MIT, parts PD or CC0):
+
+MuseScore Drumline (MDL) samples (CC0) by S. Christian Collins & Amir Oosman
+Splendid Grand piano from AKAI S5000 (verified Public Domain)
+
+Marching Cymbals: open crash samples from Versilian Community Sample Library
+https://github.com/sgossner/VCSL (CC0) by Sam Gossner
+
+Ensemble strings from Versilian Studios Chamber Orchestra (VSCO) 2.1.1
+Community Edition (CC0) by Sam Gossner, Simon Dalzell, Elan Hickler/Soundemote
+
+Adaptation for MuseScore_General Copyright © 2018-2021 S. Christian Collins
+Debian packaging, Metronome/documentation © 2018-2021 mirabilos <m@mirbsd.org>
+
+Fluid (R3) Mono GM soundfont (MIT):
+
+Mono version Copyright © 2014-2017 Michael Cowgill
+Temple Blocks instrument Copyright © 2002 Ethan Winer
+Drumline Cymbals Copyright © 2016 Michael Schorsch
+
+(Original Stereo version) Fluid (R3) GM SoundFont (MIT):
+
+Copyright © 2000-2002, 2008 Frank Wen <getfrank@gmail.com>
+Inclusion into Debian derivatives © 2008 Toby Smithe
+
+Fluid was constructed in part from samples found in the public
+domain that I [Frank Wen] edited/cleaned/remixed/programmed and
+largely from recordings of my own and in conjunction with the
+people below who helped along the way: Suren M. Seron,
+Scott Hanan, Steve Aupperle, Chris Gillman, Alex Taubr,
+Chris Prola, Andrew Klenk, Winfried Hubbe, Dylan, Tim, Gort,
+Uros Katic, Ethan Winer (http://www.ethanwiner.com)
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.

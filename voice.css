@@ -1,0 +1,9 @@
+/* 노래 화면의 목소리 고르기. 모양은 studio.css의 부품을 쓴다 */
+#svwho .st-key{font-size:14.5px!important;padding-inline:4px!important;letter-spacing:-.03em}#svai,#svmic,#svsong,#svmine{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}#svai[hidden],#svmic[hidden],#svsong[hidden],#svmine[hidden],#svread[hidden],#svdock[hidden],#svmicd[hidden]{display:none}#svai>*,#svmine>*,#svsong>*,#svmic>*{margin-block:0}#svai h1{margin-top:6px}
+#svread{display:grid;gap:14px}#svtext{min-height:3.6em;display:grid;align-content:center;font-size:23px;line-height:1.5;text-align:center;word-break:keep-all}
+#svmine .solo{grid-template-columns:1fr}#svmine .solo>[hidden]{display:none}#svbad{display:grid;gap:8px}#svbad:empty{display:none}#svbad p{margin:0}
+#svlist .st-row{min-height:66px;padding-block:8px!important}#svlist .st-row b small{display:block;margin-top:2px;font-weight:400;white-space:normal;color:var(--st-dim)}
+#svlines .st-row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#svlines .now{background:linear-gradient(#4a3f26,#38301d)!important}#svbar{width:100%;height:8px;accent-color:var(--st-warm)}#svone,#svkey{width:100%}
+#svlist [aria-pressed=true] small{color:#5a4a33!important}
+#svlead:empty,#svmsg:empty{display:none}
+#svwho{grid-template-columns:1fr 1.3fr 1fr}

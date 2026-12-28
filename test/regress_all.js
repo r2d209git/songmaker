@@ -1,0 +1,3 @@
+// 처음부터 있던 세트 열 개의 연주가 한 음도 달라지지 않았는지(예전 곡 보호). 기준: regress_all.txt
+require('../js/pitch.js');require('../js/compose.js');try{require('../js/genres.js')}catch{}const M=require('./melodies.json'),c=require('crypto');const o=[];
+for(const style of['city','rnb','ballad','acoustic','synth','lofi']){const h=c.createHash('sha1');for(const m in M)for(let s=0;s<6;s++)for(const bpm of[72,90,106])for(const form of[undefined,'short']){const a=SM.compose.arrange({bpm,key:M[m].key,notes:M[m].notes.map(([s,l,p])=>({s,l,p})),style,seed:s,harm:s%6,form});h.update(JSON.stringify([a.ev,a.chords,a.sections,a.mel,a.total]))}o.push(style+' '+h.digest('hex'))}console.log(o.join('\n'))

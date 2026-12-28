@@ -1,0 +1,25 @@
+freepats__electric-guitar-FSBS-clean https://github.com/freepats/electric-guitar-FSBS-clean 192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91
+sfzinstruments__GregSullivan.E-Pianos https://github.com/sfzinstruments/GregSullivan.E-Pianos 8c3e581acda3594b553948ff0222d4f84a698376
+sfzinstruments__SMDrums https://github.com/sfzinstruments/SMDrums 32cfbff5df7f33226dfd64d021a58beed8c71ba6
+sfzinstruments__SplendidGrandPiano https://github.com/sfzinstruments/SplendidGrandPiano 1c595d827b7fd7f0be3134aaed0f90b3662a09cf
+sfzinstruments__jlearman.jRhodes3c https://github.com/sfzinstruments/jlearman.jRhodes3c a61459a0cbf9c8f20d269b68693c656ff352de78
+sfzinstruments__jlearman.jRhodes3d https://github.com/sfzinstruments/jlearman.jRhodes3d 4508215a0ec6613a2af19d6f4dc7b329e0e7bba0
+sfzinstruments__karoryfer.big-rusty-drums https://github.com/sfzinstruments/karoryfer.big-rusty-drums f07ce00df34a46b6b08375be56fe116cf15782bc
+sfzinstruments__karoryfer.black-and-blue-basses https://github.com/sfzinstruments/karoryfer.black-and-blue-basses 6e7d674cdb41be7a54dbccb15472401ad01099b9
+sfzinstruments__karoryfer.emilyguitar https://github.com/sfzinstruments/karoryfer.emilyguitar b4920dc662fd9cad6dcaccdeecffdd91c8725d8c
+sfzinstruments__karoryfer.fashionbass https://github.com/sfzinstruments/karoryfer.fashionbass 0703973b300a6bacb837602be9b588ab64732a72
+sfzinstruments__karoryfer.growlybass https://github.com/sfzinstruments/karoryfer.growlybass 4f483268fc66b5a6d5781d421c0d11b8d08d3fc6
+sfzinstruments__karoryfer.pastabass https://github.com/sfzinstruments/karoryfer.pastabass 90135cd026db5d4fa0fe538240b4203f085f5244
+sfzinstruments__karoryfer.shinyguitar https://github.com/sfzinstruments/karoryfer.shinyguitar 57243cca85277dbcc120ce17c6178032f93c80f3
+sfzinstruments__karoryfer.swagbass https://github.com/sfzinstruments/karoryfer.swagbass 9d10fcae71af1975988ddecd5af1c95d372c7355
+sfzinstruments__karoryfer.swirly-drums https://github.com/sfzinstruments/karoryfer.swirly-drums c40dafe0011cb2e54c0c220ff0fa308a11fc60f5
+sfzinstruments__karoryfer.unruly-drums https://github.com/sfzinstruments/karoryfer.unruly-drums 9bf75c2a1392f190cd1c264645653629f0b3a097
+sfzinstruments__virtuosity_drums https://github.com/sfzinstruments/virtuosity_drums 9f04cf9a734527edfbb0a4eee1f674e45bbf71bc
+sgossner__VCSL https://github.com/sgossner/VCSL 7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+sgossner__VSCO-2-CE https://github.com/sgossner/VSCO-2-CE 52ceb8232052f43e60090dbdccc6eff7d0252ac2
+smpldsnds__drum-machines https://github.com/smpldsnds/drum-machines a894cb8c72abe15b05e7b4fd4b8ee561c0f9e960
+smpldsnds__sfzinstruments-jlearman-jrhodes3d https://github.com/smpldsnds/sfzinstruments-jlearman-jrhodes3d aab28afca2fbda50c42b63f32398dd7db18a86b1
+sfzinstruments__karoryfer.black-and-green-guitars https://github.com/sfzinstruments/karoryfer.black-and-green-guitars b3b3249d37dc977a1a297bd2dc053e6d9b6b805c
+freepats__electric-guitar-FSBS-direct https://github.com/freepats/electric-guitar-FSBS-direct (/tmp/src/fp-direct)
+pelennor2170__NAM_models https://github.com/pelennor2170/NAM_models 944ca6718581c60cc5365586d2f378d740e181f3 (Phillipe P *.nam → /tmp/nam, 빈칸은 _)
+gwaggott__geoffs-guitar-di https://github.com/gwaggott/geoffs-guitar-di v1.0 배포 zip (/tmp/gdi/x)

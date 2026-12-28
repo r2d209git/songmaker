@@ -1,0 +1,4 @@
+require('./js/say.js'); const fs=require('fs');
+const L=['아침 해가 창가에 천천히 올라와요','나는 우유와 따뜻한 빵을 먹었어요','파란 바다 위로 하얀 새가 날아가요','오래된 기타를 꺼내 줄을 맞춰 봐요','비가 그치면 우리 같이 걸어갈래요','커피 향기가 온 방에 가득 퍼져요','동생은 노란 우산을 쓰고 뛰어가요','저녁노을이 강물에 붉게 번져요','의자에 앉아 조용히 별을 세어 봐요','꽃집 앞에서 예쁜 화분을 골랐어요','토요일 밤에는 음악을 크게 틀어요','여름밤 공원에서 자전거를 탔어요','짧은 편지를 써서 책 속에 넣었어요','쌀쌀한 바람이 불면 네가 생각나요'];
+const cnt={}; const out=L.map(t=>{const S=[];let sp=true;for(const c of t){if(c===' '){sp=true;continue}S.push({t:c,sp});sp=false}const X=SM.say.sound(S);const U=X.map((x,i)=>({t:S[i].t,ph:SM.say.phones(x)}));U.forEach(u=>[...u.ph.pre,...u.ph.body].forEach(p=>cnt[p]=(cnt[p]||0)+1));return{text:t,say:SM.say.spell(X),units:U}});
+fs.writeFileSync('script.json',JSON.stringify(out));console.log(out.map(o=>o.text+' → '+o.say).join('\n'));console.log(Object.entries(cnt).sort((a,b)=>a[1]-b[1]).map(e=>e.join(':')).join(' '));

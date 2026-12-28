@@ -1,0 +1,74 @@
+/* 조정실 화면 스타일. 앱에 그대로 옮길 수 있게 이름을 st- 로 묶었다. 그림은 img/ 에 있고 모두 직접 만든 것이다. */
+:root{
+  --st-ink:#f2ead9;      /* 어두운 판 위 글자 */
+  --st-dim:#b6b8ae;      /* 보조 글자 */
+  --st-print:#1b1a17;    /* 밝은 부품 위 인쇄 글자 */
+  --st-lamp:#ff5a3c;     /* 켜진 램프 */
+  --st-warm:#f0c983;     /* 불 켜진 자판, 바늘 눈금 */
+  --st-red:#b51d14;      /* 녹음에만 쓰는 빨강 */
+  --st-deep:#101918;     /* 파인 홈 */
+  --st-font:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --st-title:"Gothic A1","IBM Plex Sans KR","Noto Sans KR",sans-serif}
+.st-panel{background:#16211f url(img/panel.webp) center top/100% 100%;color:var(--st-ink);font:400 15px/1.5 var(--st-font);word-break:keep-all}
+:where(.st-panel button){font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:#0000}
+.st-panel :focus-visible{outline:2px solid var(--st-warm);outline-offset:3px;border-radius:4px}
+.st-h{font:800 25px/1.2 var(--st-title);letter-spacing:-.02em;margin:0;text-shadow:0 1px 1px #000a}
+.st-dim{color:var(--st-dim);font-size:14px}
+
+/* 위 메뉴: 새김 글자와 작은 램프 */
+.st-nav{display:flex;padding:8px 8px 0;flex:none}.st-nav button{flex:1;min-height:48px;padding-top:15px;position:relative;font-size:14px;font-weight:500;color:var(--st-dim);white-space:nowrap;text-shadow:0 -1px 0 #000b}
+.st-nav button::before,.st-lamp{content:"";width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#6b5a53,#2a1512 55%,#0d0605);box-shadow:0 0 0 1.5px #0b0f0e,0 0 0 2.5px #8d8a8055}
+.st-nav button::before{position:absolute;top:8px;left:50%;margin-left:-4px}
+.st-nav [aria-current]{color:var(--st-ink)}.st-nav [aria-current]::before,[aria-pressed=true]>.st-lamp,.st-lamp.on{background:radial-gradient(circle at 38% 30%,#ffe9dc,#ff6a48 38%,#c5210f);box-shadow:0 0 0 1.5px #0b0f0e,0 0 0 2.5px #8d8a8088,0 0 12px 2px #ff4a2acc}
+
+/* 버튼: 금속 테 안에 끼운 부품. 테두리 그림은 늘어나도 모서리가 그대로다 */
+.st-key,.st-go,.st-rec{border-style:solid!important;border-color:#0000!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;white-space:nowrap}
+.st-key{border-width:14px!important;border-image:url(img/key.webp) 44 fill/14px stretch!important;min-height:50px;font-weight:500!important;font-size:14.5px!important;line-height:1.2!important}
+.st-key>span,.st-go>span,.st-rec>span{margin:-14px;position:relative;text-shadow:0 -1px 1px #000c}
+.st-key:active{border-image-source:url(img/key.webp)!important;filter:brightness(.82)}.st-key:active>span{transform:translateY(1px)}
+.st-key[aria-pressed=true]{border-image-source:url(img/key-on.webp)!important;color:var(--st-print)!important}.st-key[aria-pressed=true]>span{text-shadow:0 1px 0 #fff6}
+.st-go{border-width:14px!important;border-image:url(img/key-ivory.webp) 44 fill/14px stretch!important;min-height:62px;color:var(--st-print)!important;font:700 18px/1.2 var(--st-font)!important}.st-go>span{text-shadow:0 1px 0 #fff7}
+.st-go:active{filter:brightness(.88)}.st-go:active>span{transform:translateY(1px)}
+.st-rec{border-width:18px!important;border-image:url(img/btn-red.webp) 60 fill/18px stretch!important;min-height:72px;font:700 20px/1.2 var(--st-font)!important}.st-rec::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--st-ink);box-shadow:0 1px 2px #0009}
+.st-rec.on{border-image-source:url(img/btn-red-on.webp)!important;filter:drop-shadow(0 0 16px #ff2d1488)}.st-rec.on::before{border-radius:2px}.st-rec:active{filter:brightness(.9)}
+.st-rec>span{margin-inline:0}
+/* 폰 배율(2.6~3배)에서 테두리 그림의 이음새가 실선으로 비치지 않게, 같은 색을 밑에 깐다 */
+.st-key,.st-go,.st-rec{background:linear-gradient(var(--cap),var(--cap)) center/calc(100% - 11px) calc(100% - 11px) no-repeat border-box!important}
+.st-key{--cap:#383834}.st-key[aria-pressed=true]{--cap:#fed785}.st-go{--cap:#cfc1a6}.st-rec{--cap:#79241e}.st-rec.on{--cap:#c62e23}
+@media(hover:hover){.st-key:hover,.st-go:hover{filter:brightness(1.08)}}
+
+/* 아래 나무 받침: 큰 버튼이 놓이는 자리 */
+.st-dock{flex:none;display:flex;gap:10px;align-items:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0009,#0000 12px),linear-gradient(#0000 60%,#0008),url(img/wood.webp) center/cover;box-shadow:0 -1px 0 #0b0b0a,0 -3px 0 #a9a69b,0 -4px 0 #55534c,0 -14px 22px #0008;position:relative;z-index:5}.st-dock>*{flex:none}.st-dock .st-key{padding-inline:12px!important}.st-dock>:last-child{flex:1}
+
+/* 바늘 계기 */
+.st-meter{position:relative;aspect-ratio:1080/708;background:url(img/meter.webp) center/100% 100%;border-radius:18px;box-shadow:0 10px 22px #0009,0 1px 0 #fff2}.st-meter svg{position:absolute;inset:8.6% 6%;width:88%;height:82.8%;display:block;overflow:hidden}
+.st-meter::after{content:"";position:absolute;inset:8.2% 5.6%;border-radius:8px;pointer-events:none;background:linear-gradient(112deg,#fff0 30%,#ffffff2b 30.5%,#ffffff12 52%,#fff0 52.5%),linear-gradient(#ffffff26,#fff0 26%);box-shadow:inset 0 5px 12px #0007,inset 0 -2px 6px #0004}
+.st-needle{transform-origin:170px 246px}
+
+/* 숫자판 */
+.st-count{display:inline-flex;gap:2px;padding:4px;border-radius:5px;background:#070908;box-shadow:0 0 0 1px #000,0 0 0 2.5px #8f8c82,0 0 0 3.5px #2b2a27,0 3px 6px #000a}.st-count i{font:600 19px/28px var(--st-font);font-style:normal;width:21px;text-align:center;font-variant-numeric:tabular-nums;color:#f4efe2;background:linear-gradient(#0a0c0b,#2c302e 30%,#363b38 50%,#2c302e 70%,#0a0c0b)}
+
+/* 릴과 테이프 */
+.st-reels{display:flex;justify-content:space-between;align-items:center}.st-reel{position:relative;width:112px;height:112px;filter:drop-shadow(0 7px 7px #000a)}.st-reel>*{position:absolute;inset:0;background:center/contain no-repeat}.st-reel .p{background-image:url(img/pack.webp);transform:scale(var(--full,.86))}.st-reel .r{background-image:url(img/reel.webp)}
+.st-tape{position:relative;background:url(img/tape.webp) center/100% 100%;box-shadow:0 10px 18px #0008,0 -2px 6px #0005}
+.st-note{position:absolute;height:26px;border-radius:3px;background:linear-gradient(#fbf6ea,#e6dcc6);color:var(--st-print)!important;font:600 13px/26px var(--st-font)!important;text-align:center;white-space:nowrap;box-shadow:0 1px 0 #fff inset,0 3px 5px #0009}.st-note::after{content:"";position:absolute;inset:-9px -1px}
+.st-note.own{background:linear-gradient(#f8d99a,#e3b565)}.st-note.sel{background:linear-gradient(#e2452f,#b51d14);color:#fff!important;box-shadow:0 1px 0 #ffb3a288 inset,0 0 0 2px #fbf1dc,0 5px 10px #000b;z-index:3}
+
+/* 녹음 파형: 테이프 위에 남는 자국 */
+.st-wave{position:relative;height:92px;background:url(img/tape.webp) center/100% 100%;box-shadow:0 8px 14px #0007}.st-wave svg{position:absolute;inset:13px 0;width:100%;height:calc(100% - 26px);display:block}.st-wave path{stroke:#f3dcae;stroke-width:2;stroke-linecap:round}
+
+/* 목록 줄 */
+.st-list{min-height:0;flex:0 1 auto;border-radius:8px;background:#0b1211;box-shadow:inset 0 2px 7px #000,0 0 0 1px #0b0f0e,0 0 0 2px #ffffff1a;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#6d6e66 #0000}
+.st-row{display:grid!important;grid-template-columns:10px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:50px;padding:0 14px!important;text-align:start;border-bottom:1px solid #000!important;box-shadow:inset 0 1px 0 #ffffff12;background:linear-gradient(#26302e,#1d2625)!important}.st-row b{font-weight:600;font-size:16.5px;letter-spacing:-.01em}.st-row small{font-size:13.5px;color:var(--st-dim)}.st-row[aria-pressed=true]{background:linear-gradient(#efe6d2,#d9cdb2)!important;color:var(--st-print)!important}.st-row[aria-pressed=true] small{color:#5a5244}
+
+/* 밀어 올리는 손잡이 */
+.st-faders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.st-faders label{text-align:center;font-size:13.5px;font-weight:500}.st-fader{position:relative;height:122px;display:block;background:linear-gradient(90deg,#0000 calc(50% - 5px),#3f4643 0 calc(50% - 4px),#050707 0 calc(50% + 4px),#3f4643 0 calc(50% + 5px),#0000 0),repeating-linear-gradient(#0000 0 11px,#f2ead94d 11px 12px) center/40px 100% no-repeat}
+.st-fader input{position:absolute;inset:0;margin:auto;writing-mode:vertical-lr;direction:rtl;appearance:none;background:none;width:52px;height:122px;touch-action:none;cursor:grab}.st-fader input::-webkit-slider-thumb{appearance:none;width:32px;height:48px;background:url(img/cap.webp) center/contain no-repeat;filter:drop-shadow(0 6px 5px #000c)}.st-fader input::-moz-range-thumb{width:32px;height:48px;border:0;border-radius:0;background:url(img/cap.webp) center/contain no-repeat}
+
+/* 음반 겉면: 위 띠는 인쇄한 색 종이, 아래는 사진 */
+.st-crate{position:relative}.st-sleeve{position:absolute;left:0;width:86%;aspect-ratio:1;text-align:start;transition:top .3s cubic-bezier(.3,.8,.3,1),transform .3s;border-radius:2px}
+.st-cover{position:absolute;inset:0;overflow:hidden;border-radius:2px;background:var(--c);color:var(--t);box-shadow:0 -10px 20px #0009,0 0 0 .5px #0008,inset 0 1px 0 #ffffff55}.st-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#ffffff24,#fff0 26% 72%,#0003),linear-gradient(90deg,#0004,#0000 5px);pointer-events:none}
+.st-cover b{position:absolute;left:16px;top:12px;right:16px;font:800 24px/1.12 var(--st-title);letter-spacing:-.03em;white-space:nowrap}.st-cover small{position:absolute;right:16px;top:17px;font:500 13px/1.4 var(--st-font)}.st-cover i{position:absolute;inset:54px 0 0;background:var(--p) center/cover}
+.st-disc{position:absolute;inset:3%;transform:translateX(0);transition:transform .45s cubic-bezier(.25,.8,.3,1);filter:drop-shadow(0 8px 14px #000c)}.st-disc::before{content:"";position:absolute;inset:0;background:url(img/vinyl.webp) center/contain no-repeat}.st-disc span{position:absolute;inset:32.2%;border-radius:50%;background:radial-gradient(circle,#0a0a0a 0 3.6%,#d8d5cc 4% 5.2%,#0000 5.6%),var(--c);color:var(--t);box-shadow:inset 0 0 0 1px #0005,inset 0 0 0 5px #0000,inset 0 0 14px #0003}
+[aria-pressed=true]>.st-disc{transform:translateX(19%)}
+@media(prefers-reduced-motion:reduce){.st-sleeve,.st-disc{transition:none}}

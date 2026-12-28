@@ -1,0 +1,2 @@
+// 처음 두 세트(도시의 밤, 늦은 밤)의 연주가 예전과 한 음도 다르지 않은지
+require('../js/pitch.js');require('../js/compose.js');const M=require('./melodies.json'),h=require('crypto').createHash('sha1');for(const m in M)for(const style of['city','rnb'])for(let s=0;s<8;s++)for(const bpm of[72,90,106]){const a=SM.compose.arrange({bpm,key:M[m].key,notes:M[m].notes.map(([s,l,p])=>({s,l,p})),style,seed:s,harm:s%6});h.update(JSON.stringify(a.ev)+JSON.stringify(a.chords))}console.log(h.digest('hex'))

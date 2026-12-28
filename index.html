@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>흥얼거림 작곡실</title>
+<meta name="claude:search" content="흥얼거린 멜로디를 녹음하면 음표로 읽고, 클로드와 발전시킨 버전과 비교해 고른 뒤 락, 발라드, 팝, 시티팝, 댄스, R&amp;B부터 하우스, UK 개러지, 테크노, 아마피아노 같은 요즘 장르까지 골라 반주를 붙이는 작곡 도구예요. 아이디어 한 줄로 가사를 쓰고, 한 줄씩 직접 불러 목소리를 다듬고, 노래와 반주를 섞어 MP3로 받아요. 만든 곡을 골라 순서와 표지를 정해 앨범 한 장으로 묶고, 이어 듣고, 한꺼번에 받을 수도 있어요. 노래는 직접 부르거나, 문장 몇 개만 읽어 둔 내 목소리 샘플이나 가상의 남녀 샘플 가수가 가사에 맞춰 대신 부르게 할 수 있어요. 바늘 계기와 테이프 릴이 있는 옛 녹음실 조정실 모습이에요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="album.css"><link rel="stylesheet" href="voice.css"></head>
+<body class="st-panel" data-step="home">
+<nav class="st-nav" aria-label="만드는 순서"><button data-go="home">내 음반</button><button data-go="hum">흥얼</button><button data-go="fix">멜로디</button><button data-go="play">악기</button><button data-go="words">가사</button><button data-go="sing">노래</button><button data-go="mix">완성</button></nav>
+<div id="now" hidden><div id="ntitle"></div></div>
+
+<main>
+<section id="s-home"><div class="b">
+  <div class="ln"><h1 class="st-h">내 음반</h1><span class="two" id="hkind" role="group" aria-label="앨범이나 곡 보기" hidden><button class="st-key" data-k="album"><span>앨범</span></button><button class="st-key" data-k="song"><span>곡</span></button></span></div>
+  <div class="ka" id="anone" hidden><p id="anonet"></p></div><div class="st-crate ka" id="shelf"></div>
+  <p class="ks" id="none" hidden>흥얼거리면 음표로 읽어 반주를 붙여 드려요. 만든 곡은 여기에 음반처럼 꽂혀요.</p>
+  <div class="st-crate ks" id="songs"></div>
+  <div class="tryit"><label class="file st-key"><span>작업 파일 불러오기</span><input type="file" id="oload" accept=".zip,application/zip"></label>
+  <p class="st-dim ks">녹음 없이 컴퓨터가 만든 흥얼거림으로 끝까지 해 볼 수 있어요.</p>
+  <div class="two ks"><button class="st-key" data-sample="city"><span>시티팝 연습곡</span></button><button class="st-key" data-sample="rnb"><span>R&amp;B 연습곡</span></button></div></div>
+</div><div class="st-dock"><button class="st-key" id="new"><span>새 곡 만들기</span></button><button class="st-go" id="openit"><span>이 곡 열기</span></button><button class="st-key" id="anew"><span>새 앨범 만들기</span></button><button class="st-go" id="aopen"><span>이 앨범 열기</span></button></div></section>
+
+<section id="s-open" hidden>
+  <div class="spin"><div class="st-disc" id="odisc"><span class="lab"><em></em><u></u></span></div><div class="sl" id="osleeve"></div></div>
+  <div class="b"><div><h1 class="st-h" id="oname"></h1><p class="st-dim" id="oinfo"></p></div>
+  <div class="st-list" id="osteps"></div><div class="st-list" id="obelong"></div><p id="omsg" role="status"></p>
+  <div class="two" id="omore"><button class="st-key" id="owork"><span>작업 파일 받기</span></button><button class="st-key" id="odel"><span>이 곡 지우기</span></button></div>
+</div><div class="st-dock"><button class="st-key" data-go="home"><span>내 음반</span></button><button class="st-go" id="oplay"><span>듣기</span></button></div></section>
+
+<section id="s-hum" hidden><div class="b">
+  <h2 class="gh">어떤 장르로 만들까요?</h2>
+  <div class="gens" id="hgen" role="group" aria-label="장르"></div><p class="st-dim" id="hgfeel"></p>
+  <div id="vu" class="vu"><b id="count" aria-live="assertive"></b></div>
+  <div class="ln"><h1 class="st-h">흥얼거리기</h1><span class="st-count" id="hclock"></span></div>
+  <p>박자 소리 네 번을 듣고 5초에서 30초쯤 흥얼거려 주세요. “다다다”처럼 끊어 부르면 훨씬 잘 읽어요.</p>
+  <div class="st-wave" id="hwave"></div>
+  <p id="hmsg" role="status"></p>
+  <div id="nomic" hidden><p>이 화면에서는 마이크가 막혀 있어요. 클로드 앱 안이라면 주소를 복사해 크롬에서 열어 주세요.</p><button class="st-key" id="copy"><span>주소 복사</span></button></div>
+  <div class="ln"><b>빠르기</b><span class="st-dim">1분에 <output id="bpmv">90</output>번</span></div>
+  <div class="four" id="tempos" role="group" aria-label="빠르기"><button class="st-key" data-b="76"><span>느리게</span></button><button class="st-key" data-b="90"><span>보통</span></button><button class="st-key" data-b="104"><span>빠르게</span></button><button class="st-key" data-b="116"><span>더 빠르게</span></button></div>
+  <input class="slide" type="range" id="bpm" min="60" max="150" value="90" aria-label="빠르기">
+  <button class="st-key" id="tryclick"><span>박자 미리 듣기</span></button>
+  <label class="check"><input type="checkbox" id="click" checked> 녹음하는 동안에도 박자 소리 내기</label>
+  <p class="st-dim">이어폰을 끼면 박자 소리가 섞이지 않아 더 정확해요.</p>
+  <details><summary>다른 곳에서 녹음한 파일 쓰기</summary><label class="file st-key"><span>녹음 파일 고르기</span><input type="file" id="file" accept="audio/*,video/mp4,video/webm"></label><p class="st-dim">파일에서 박자를 찾아 앞에서부터 60초까지 읽어요.</p></details>
+</div><div class="st-dock"><button class="st-rec" id="rec"><span>녹음 시작</span></button></div></section>
+
+<section id="s-fix" hidden><div class="b">
+  <div class="ln"><h1 class="st-h">멜로디 확인</h1><span class="st-dim" id="fcount"></span></div>
+  <div class="st-reels" id="freels"></div>
+  <div class="st-tape"><div id="roll" tabindex="0" aria-label="음표 막대"><div id="keysv" aria-hidden="true"></div><div id="grid"></div></div></div>
+  <p id="fsum" role="status"></p>
+  <button class="st-key" data-go="ver"><span>클로드와 멜로디 발전시키기</span></button>
+  <div class="ln"><b id="sel">고칠 음을 누르세요</b><button class="st-key sm" id="phum"><span>내 흥얼거림 듣기</span></button></div>
+  <div class="five" role="group" aria-label="고른 음 고치기"><button class="st-key" data-t="up"><span>올리기</span></button><button class="st-key" data-t="left"><span>앞으로</span></button><button class="st-key" data-t="short"><span>짧게</span></button><button class="st-key" data-t="split"><span>나누기</span></button><button class="st-key" data-t="del"><span>지우기</span></button><button class="st-key" data-t="down"><span>내리기</span></button><button class="st-key" data-t="right"><span>뒤로</span></button><button class="st-key" data-t="long"><span>길게</span></button><button class="st-key" data-t="add"><span>음 추가</span></button><button class="st-key" data-t="undo"><span>되돌리기</span></button></div>
+  <h2>어느 쪽이 어울리나요?</h2><p>눌러서 화음과 함께 들어 보고 마음에 드는 걸 고르세요.</p>
+  <div class="st-list" id="keys"></div>
+  <details><summary>더 다듬기</summary>
+    <label class="line">다른 조성 고르기<select id="allkeys"></select></label>
+    <div class="line"><span>첫 박 위치</span><span class="two" style="width:172px"><button class="st-key" id="shl"><span>앞으로</span></button><button class="st-key" id="shr"><span>뒤로</span></button></span></div>
+    <label class="range">흥얼거린 빠르기 <output id="rbv"></output><input class="slide" type="range" id="rbpm" min="50" max="160"></label>
+    <button class="st-key" id="reread"><span>처음 읽은 대로 돌아가기</span></button>
+  </details>
+</div><div class="st-dock"><button class="st-key" id="pmel"><span>멜로디 듣기</span></button><button class="st-go" id="toplay"><span>반주 붙이러 가기</span></button></div></section>
+
+<section id="s-play" hidden>
+  <div class="hero" id="hero"><h1 class="st-h" id="setname"></h1><p id="setfeel"></p></div>
+  <div class="b">
+  <div class="strip"><div id="bars"></div><i id="ph"></i></div>
+  <div class="ln"><b id="chord"></b><span class="st-dim" id="where"></span></div>
+  <p id="pmsg" role="status"></p>
+  <button class="st-key" id="newamp" hidden><span>새로 만든 락 기타로 바꾸기</span></button>
+  <h2 class="gh">장르</h2>
+  <div class="gens" id="gens" role="group" aria-label="장르"></div><p class="st-dim" id="gfeel"></p>
+  <h2 class="gh">악기 세트</h2>
+  <div class="st-list tall" id="sets"></div>
+  <p class="st-dim" id="setmsg" role="status"></p><button class="st-key" id="setback" hidden><span></span></button>
+  <div class="st-list" id="pnext"></div>
+  <h2>악기 크기</h2><p class="st-dim">이름을 누르면 꺼지고, 손잡이는 위로 밀수록 커져요.</p>
+  <div class="st-faders" id="mix"></div>
+  <h2 id="voicesh">악기별 소리</h2><p class="st-dim">악기를 누르면 바꿔 낄 소리가 번호로 나와요.</p>
+  <div class="st-list" id="parts"></div>
+  <button class="st-key" id="unpick" hidden><span>이 세트의 원래 소리로 돌아가기</span></button>
+  <h2 id="changeh">화음</h2>
+  <div class="chg"><div class="ln"><b class="big" id="hnow"></b><span class="st-dim" id="hof"></span></div>
+    <div class="two"><button class="st-key" id="reharm"><span>다른 화음</span></button><button class="st-key" id="hback" hidden><span></span></button></div>
+    <div class="nums" id="hnums" role="group" aria-label="화음 번호"></div>
+    <p class="chgd" id="hchg" role="status" hidden></p>
+    <button class="st-key" id="hplay" hidden><span>바뀐 곳부터 듣기</span></button>
+    <div id="hgrid"></div></div>
+  <h2>연주</h2>
+  <div class="chg"><div class="ln"><b class="big" id="snow"></b><span class="st-dim" id="sof"></span></div>
+    <div class="two"><button class="st-key" id="reseed"><span>다른 연주</span></button><button class="st-key" id="sback" hidden><span></span></button></div>
+    <div class="nums" id="snums" role="group" aria-label="연주 번호"></div>
+    <p class="chgd" id="schg" role="status" hidden></p>
+    <button class="st-key" id="sgo" hidden><span>바뀐 곳부터 듣기</span></button>
+    <div id="srows"></div><p class="st-dim" id="ssame"></p>
+    <p class="st-dim">한 줄이 한 마디예요. 밝은 칸에서 소리가 나고, 노란 칸은 새로 치는 자리예요.</p></div>
+  <div class="ln"><b>곡 길이</b><span class="two" style="width:210px" id="forms"><button class="st-key" data-f="full"><span>전체</span></button><button class="st-key" data-f="short"><span>1절까지</span></button></span></div><p class="st-dim" id="fmsg" role="status"></p>
+  <label class="range">곡 빠르기 <output id="pbv"></output><input class="slide" type="range" id="pbpm" min="60" max="150"></label>
+  <details class="say"><summary>클로드에게 느낌 알려 주기</summary><p>누른 말과 지금 설정을 모아 클로드에게 보낼 글로 만들어 드려요.</p>
+    <div class="chips" id="moods"><button class="st-key"><span>더 듣고 싶다</span></button><button class="st-key"><span>기계 같다</span></button><button class="st-key"><span>멜로디와 안 맞는다</span></button><button class="st-key"><span>악기 소리가 별로다</span></button><button class="st-key"><span>음을 많이 틀렸다</span></button></div>
+    <div id="voicel" hidden><button class="st-key" id="voice"><span>내 흥얼거림 녹음도 올리기</span></button><p class="st-dim">누르면 이 비공개 페이지의 저장 공간에 올라가고, 클로드가 음 읽기를 고치는 데 써요. 안 올려도 돼요.</p></div>
+    <textarea id="report" rows="4" aria-label="클로드에게 보낼 글"></textarea>
+    <div class="two"><button class="st-key" id="send" hidden><span>클로드에게 보내기</span></button><button class="st-key" id="rcopy"><span>글 복사</span></button></div><p id="rmsg" role="status"></p>
+  </details>
+</div><div class="st-dock"><button class="st-key" id="pp"><span>듣기</span></button><button class="st-go" data-go="words"><span>가사 쓰러 가기</span></button></div></section>
+<section id="s-ver" hidden><div class="b">
+  <h1 class="st-h">두 버전 비교</h1>
+  <p id="vlead"></p>
+  <div class="strip" id="vstrip"><div class="bars" id="vbars"></div><i class="ph" id="vph"></i></div>
+  <div class="st-list" id="vrows"></div>
+  <p id="vnote"></p><p id="vmsg" role="status"></p>
+  <button class="st-key" id="vshow"><span>어느 쪽인지 보기</span></button>
+  <div id="vmake"><button class="st-key" id="vask"><span>클로드에게 새로 부탁하기</span></button><button class="st-key" id="vrule"><span>폰 안에서 간단히 만들기</span></button><button class="st-key" id="vback" hidden><span>새로 만들기 전 버전으로 돌아가기</span></button><p class="st-dim">클로드에게는 음표만 보내고 녹음은 보내지 않아요. 부탁할 때마다 쓰시는 클로드 사용량에서 빠져요.</p></div>
+</div><div class="st-dock"><button class="st-key" id="vplay"><span>듣기</span></button><button class="st-go" id="vuse"><span>이걸로 할게요</span></button></div></section>
+
+<section id="s-words" hidden><div class="b">
+  <div class="ln"><h1 class="st-h">가사</h1><span class="st-dim" id="wcount"></span></div>
+  <label class="fld">아이디어 한 줄<textarea id="widea" rows="2" maxlength="200" placeholder="퇴근길 한강 다리 위에서 문득 옛 친구가 떠오른 밤"></textarea></label>
+  <button class="st-key" id="wideas"><span>아이디어를 세 가지로 구체화하기</span></button>
+  <div class="st-list" id="wplans"></div><button class="st-key" id="wpback" hidden><span>이전 방향 세 가지로 돌아가기</span></button>
+  <div id="wplan" hidden><label class="fld">가사에 쓸 제목<input id="wp-title" maxlength="40"></label><div id="wname"><p class="st-dim" id="wnamet"></p><button class="st-key" id="wnameb"><span>이 제목을 곡 제목으로 쓰기</span></button></div><label class="fld">주제<textarea id="wp-theme" rows="2" maxlength="160"></textarea></label><label class="fld">장면<textarea id="wp-scene" rows="2" maxlength="160"></textarea></label><label class="fld">말하는 사람<textarea id="wp-speaker" rows="2" maxlength="160"></textarea></label><label class="fld">후렴의 한마디<input id="wp-hook" maxlength="40"></label></div>
+  <p id="wmsg" role="status"></p>
+  <button class="st-key" id="wwrite"><span>이 내용으로 가사 쓰기</span></button><button class="st-key" id="wback" hidden><span>다시 쓰기 전 가사로 돌아가기</span></button>
+  <p class="st-dim" id="wuse">부탁할 때마다 쓰시는 클로드 사용량에서 빠져요. 녹음은 보내지 않아요.</p>
+  <div id="wlines"></div>
+</div><div class="st-dock"><button class="st-key" id="whear"><span>멜로디 듣기</span></button><button class="st-go" id="wnext"><span>노래 부르러 가기</span></button></div></section>
+
+<section id="s-sing" hidden><div class="b">
+  <div class="three" id="svwho" role="group" aria-label="누가 부를까요"><button class="st-key" data-v="mic"><span>직접 부르기</span></button><button class="st-key" data-v="me"><span>내 목소리 샘플</span></button><button class="st-key" data-v="guest"><span>샘플 가수</span></button></div>
+  <div id="svmic">
+  <div class="booth"><div class="vu" id="svu"><b class="cnt" id="scount" aria-live="assertive"></b></div><div><h1 class="st-h" id="sname"></h1><p class="st-dim" id="sprog"></p><span class="st-count" id="sclock"></span></div></div>
+  <p class="lyric" id="slyric"></p>
+  <div class="st-tape lane"><canvas id="lane"></canvas></div>
+  <p id="smsg" role="status"></p>
+  <div class="ln" id="stakesl"><b>녹음</b><span class="chips" id="stakes"></span></div>
+  <div id="stools"><div class="two" id="smode"><button class="st-key" data-m="0"><span>다듬은 소리</span></button><button class="st-key" data-m="1"><span>다듬기 전</span></button></div>
+    <details><summary>박자가 어긋나면 밀어서 맞추기</summary><label class="range">녹음 위치 <output id="snv"></output><input class="slide" type="range" id="snudge" min="-250" max="250" step="10"></label><button class="st-key" id="sdel"><span>이 녹음 지우기</span></button></details></div>
+  <div class="two"><button class="st-key" id="sprev"><span>이전 줄</span></button><button class="st-key" id="snext"><span>다음 줄</span></button></div>
+  <details id="sset" open><summary>부르기 전에 정하기</summary>
+    <b>어떻게 들으세요?</b><div class="three" id="show"><button class="st-key" data-h="wire"><span>유선 이어폰</span></button><button class="st-key" data-h="open"><span>폰 스피커</span></button><button class="st-key" data-h="bt"><span>블루투스</span></button></div><p class="st-dim" id="showt"></p>
+    <b>어떻게 부를까요?</b><div class="two" id="sway"><button class="st-key" data-w="line"><span>한 줄씩</span></button><button class="st-key" data-w="part"><span>묶음째 이어서</span></button></div>
+    <div class="ln"><b>노래 키 <output id="skey"></output></b><span class="two" style="width:170px"><button class="st-key" id="skd"><span>낮추기</span></button><button class="st-key" id="sku"><span>높이기</span></button></span></div>
+    <label class="check"><input type="checkbox" id="sguide" checked> 부를 때 길잡이 멜로디 들려주기</label>
+    <button class="st-key" id="slat"><span>소리 늦는 정도 재기</span></button><p class="st-dim" id="slatt"></p>
+    <div id="snomic" hidden><p>이 화면에서는 마이크가 막혀 있어요. 클로드 앱 안이라면 주소를 복사해 크롬에서 열어 주세요.</p><button class="st-key" id="scopy"><span>주소 복사</span></button></div>
+  </details>
+  <h2>전체 가사</h2><div class="st-list" id="slines"></div>
+  </div>
+  <div id="svai" hidden>
+    <h1 class="st-h" id="svh"></h1><p id="svlead"></p><p id="svmsg" role="status"></p><progress id="svbar" max="1" hidden></progress>
+    <div id="svread" hidden>
+      <div class="booth"><div class="vu" id="svvu"></div><div><b class="st-h" id="svrn"></b><p class="st-dim" id="svrs" role="status"></p></div></div>
+      <p class="lyric" id="svtext" aria-live="polite"></p>
+      <div class="two"><button class="st-key" id="svagain"><span>앞 문장 다시</span></button><button class="st-key" id="svquit"><span>멈추기</span></button></div>
+    </div>
+    <div id="svmine" hidden><div class="two"><button class="st-key" id="svrec"><span></span></button><button class="st-key" id="svmore"><span></span></button></div><div id="svbad"></div><details id="svown"><summary>내 목소리 샘플 관리</summary><p class="st-dim">샘플은 이 브라우저에만 저장돼요. 지워도 이미 만든 노래는 남아요.</p><p id="svdelm" role="status"></p><button class="st-key" id="svdel"><span>목소리 샘플 지우기</span></button></details></div>
+    <div id="svguest" hidden><div class="st-list" id="svlist"></div></div>
+    <div id="svsong"><button class="st-key" id="svkey" hidden><span></span></button>
+    <h2>전체 가사</h2><p class="st-dim" id="svtip"></p><div class="st-list" id="svlines"></div><button class="st-key" id="svone" hidden><span>이 줄만 다르게 부르기</span></button>
+    </div>
+  </div>
+  <button class="st-key" data-go="mix"><span>완성하러 가기</span></button>
+</div><div class="st-dock" id="svdock" hidden><button class="st-key" id="svplay"><span>듣기</span></button><button class="st-go" id="svgo"><span>부르게 하기</span></button></div><div class="st-dock" id="svmicd"><button class="st-key" id="splay"><span>듣기</span></button><button class="st-rec" id="srec"><span>녹음 시작</span></button></div></section>
+
+<section id="s-mix" hidden>
+  <div class="hero" id="mhero"><h1 class="st-h" id="mname"></h1><p id="minfo"></p></div>
+  <div class="b">
+  <div class="strip"><div class="bars" id="mbars"></div><i class="ph" id="mph"></i></div>
+  <p class="lyric" id="mlyric"></p><p id="mmsg" role="status"></p>
+  <div class="mixdesk"><div class="st-faders" id="mfad"></div></div>
+  <p id="mwho" class="st-dim" hidden></p><div id="mown">
+  <b>목소리 다듬기</b><div class="three" id="mlev"><button class="st-key" data-l="1"><span>자연스럽게</span></button><button class="st-key" data-l="2"><span>또렷하게</span></button><button class="st-key" data-l="3"><span>효과처럼</span></button></div><p class="st-dim" id="mlevt"></p>
+  <div class="two" id="mraw"><button class="st-key" data-r="0"><span>다듬은 소리</span></button><button class="st-key" data-r="1"><span>다듬기 전</span></button></div>
+  </div>
+  <h2>파일로 받기</h2>
+  <div class="two"><button class="st-key" id="mmp3"><span>MP3로 받기</span></button><button class="st-key" id="mwav"><span>WAV로 받기</span></button></div>
+  <p class="st-dim">MP3에는 제목과 표지가 들어 있어요. WAV는 음질이 그대로인 대신 훨씬 크고, 가사와 한 묶음(zip)으로 나와요.</p>
+  <button class="st-key" id="mwork"><span>작업 파일 받기</span></button><p class="st-dim">작업 파일에는 멜로디, 가사, 녹음이 모두 들어 있어 나중에 이어서 만들 수 있어요. 녹음은 이 브라우저에만 저장되니 가끔 받아 두면 안전해요.</p><p id="mgot" role="status"></p><p id="mroom" class="st-dim"></p>
+</div><div class="st-dock"><button class="st-key" data-go="sing"><span>더 부르기</span></button><button class="st-go" id="mplay"><span>듣기</span></button></div></section>
+<section id="s-apick" hidden><div class="b">
+  <h1 class="st-h" id="kh"></h1><p id="klead"></p>
+  <div class="st-list" id="klist"></div><p class="st-dim" id="knote" role="status"></p>
+</div><div class="st-dock"><button class="st-key" id="kback"><span>취소</span></button><button class="st-go" id="kdone"><span>곡을 골라 주세요</span></button></div></section>
+
+<section id="s-acover" hidden><div class="b">
+  <h1 class="st-h">제목과 표지</h1>
+  <div id="cprev"></div>
+  <label class="fld">앨범 제목<input id="ctitle" maxlength="40" autocomplete="off"></label>
+  <label class="fld">만든 사람 (비워 둬도 돼요)<input id="cartist" maxlength="30" autocomplete="off"></label>
+  <b>표지 그림</b><div class="five pics" id="cpics" role="group" aria-label="표지 그림"></div>
+  <label class="file st-key"><span>내 사진으로 하기</span><input type="file" id="cphoto" accept="image/*"></label><p class="st-dim">사진은 이 브라우저에만 저장돼요. 가운데를 네모나게 잘라 써요.</p><p id="cmsg" role="status"></p>
+  <b>띠 색</b><div class="five pics" id="ccols" role="group" aria-label="띠 색"></div>
+</div><div class="st-dock"><button class="st-go" id="cdone"><span>다 됐어요</span></button></div></section>
+
+<section id="s-album" hidden>
+  <div class="spin"><div class="st-disc" id="adisc"><span class="lab"><em></em><u></u></span></div><div class="sl" id="asleeve"></div></div>
+  <div class="b"><div><h1 class="st-h" id="aname"></h1><p class="st-dim" id="ainfo"></p></div>
+  <div id="aseek" hidden><input class="slide" type="range" id="apos" min="0" max="1" step="1" aria-label="듣는 자리"><output id="atime"></output></div>
+  <div class="st-list" id="atracks"></div><p id="amsg" role="status"></p>
+  <div class="three"><button class="st-key" id="asort"><span>곡 정리하기</span></button><button class="st-key" id="aedit"><span>표지 바꾸기</span></button><button class="st-key" id="aexp"><span>파일로 받기</span></button></div>
+  <div class="apanel" id="asortp" hidden><p>옮기거나 뺄 곡을 위에서 누르세요. <b id="asel"></b></p><div class="four"><button class="st-key" data-m="up"><span>위로</span></button><button class="st-key" data-m="down"><span>아래로</span></button><button class="st-key" data-m="out"><span>빼기</span></button><button class="st-key" data-m="go"><span>곡 열기</span></button></div></div>
+  <div class="apanel" id="aexpp" hidden><div class="two"><button class="st-key" id="amp3"><span>MP3로 받기</span></button><div id="awavs"></div></div><p class="st-dim">곡, 표지, 가사, 제작 기록이 한 묶음(zip)으로 나와요. MP3에는 제목과 표지가 들어 있어 음악 앱에서 앨범으로 보여요. WAV는 음질이 그대로인 대신 훨씬 커요.</p><button class="st-key" id="awork"><span>작업 파일 받기</span></button><p class="st-dim">다른 기기의 내 음반 화면에서 ‘작업 파일 불러오기’로 열면 앨범과 곡을 이어서 만들 수 있어요.</p><p id="agot" role="status"></p></div>
+  <p class="st-dim" id="anote"></p>
+  <p id="adelm" role="status"></p><button class="st-key" id="adel"><span>이 앨범 지우기</span></button>
+</div><div class="st-dock"><button class="st-key" data-go="home"><span>내 음반</span></button><button class="st-go" id="aplay"><span>듣기</span></button></div></section>
+</main>
+<div id="named" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="nmh"><h2 id="nmh">받기 전에 이름 확인</h2><label class="fld"><span id="nml"></span><input id="nmi" maxlength="40" autocomplete="off" enterkeyhint="done"></label><p class="st-dim" id="nmt"></p><p class="nmf">파일 이름 <b id="nmf"></b></p><div class="nmb"><button class="st-key" id="nmc"><span>취소</span></button><button class="st-go" id="nmo"><span>이 이름으로 받기</span></button></div></div></div>
+<div id="busy" hidden role="status"><p id="btext"></p><progress id="bbar" max="1"></progress></div>
+<footer class="st-dim"><p class="auto">만들고 고친 것은 누르는 대로 이 브라우저에 저장돼요.</p>악기 소리: MuseScore General · FluidR3 (MIT), <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d - https://github.com/sfzinstruments/jlearman.jRhodes3d</a> (Jeff Learman, CC BY 4.0), 월리처 녹음 Greg Sullivan (CC BY 3.0), 락 기타의 바탕 <a href="https://github.com/gwaggott/geoffs-guitar-di">Geoff's Guitar DI</a> (Geoffrey Waggott, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, 화음으로 쌓아 앰프 모델로 바꿈), 그 밖의 공개 녹음과 직접 합성한 소리. 녹음은 모두 줄이고 다듬어 썼어요. <a href="sounds/LICENSE.txt">사용 조건</a>. 노래하는 목소리: 샘플 가수는 실제 사람이 아니라 <a href="https://github.com/supertone-inc/supertonic">Supertonic 3</a>으로 만든 가상 목소리예요. 소리는 <a href="https://chiaki.ch">chiaki_vocoder 2026.12.2</a>(Chiaki.C, <a href="voice/LICENSE.txt">Apache-2.0</a>)와 <a href="https://onnxruntime.ai">ONNX Runtime</a>(MIT)이 이 기기 안에서 만들어요. MP3로 줄이기: <a href="https://lame.sourceforge.net">LAME</a>을 옮긴 lamejs(<a href="js/lame-LICENSE.txt">LGPL-3.0</a>).</footer>
+<script src="sounds/bank.js"></script><script src="sounds/bank2.js"></script><script src="sounds/bank3.js"></script><script src="sounds/bank4.js"></script><script src="sounds/bank5.js"></script><script src="js/pitch.js"></script><script src="js/compose.js"></script><script src="js/genres.js"></script><script src="js/sets.js"></script><script src="js/voices.js"></script><script src="js/trend.js"></script><script src="js/loud.js"></script><script src="js/engine.js"></script><script src="js/store.js"></script><script src="js/mic.js"></script><script src="js/ui.js"></script><script src="js/dev.js"></script><script src="js/words.js"></script><script src="js/ask.js"></script><script src="js/vox.js"></script><script src="js/pack.js"></script><script src="js/app.js"></script><script src="js/s_change.js"></script><script src="js/stems.js"></script><script src="js/s_ver.js"></script><script src="js/s_words.js"></script><script src="js/say.js"></script><script src="js/voice.js"></script><script src="js/singers.js"></script><script src="js/singer.js"></script><script src="js/s_sing.js"></script><script src="js/s_voice.js"></script><script src="js/s_mix.js"></script><script src="js/album.js"></script><script src="js/album_pack.js"></script><script src="js/s_album.js"></script><script>SM.app.boot()</script>
+</body></html>

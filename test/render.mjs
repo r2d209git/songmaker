@@ -1,0 +1,17 @@
+// 쓰는 법: node render.mjs <출력폴더> [이름=곡:세트:bpm:harm:seed[:조각]...]
+import http from 'http';import fs from 'fs';import path from 'path';import {createRequire} from 'module';const rq=createRequire('/opt/node-tools/');const {chromium}=rq('playwright-core');
+const root='/tmp/song-app',srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.mp3':'audio/mpeg'}[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0);
+const port=srv.address().port,out=process.argv[2];fs.mkdirSync(out,{recursive:true});
+const br=await chromium.launch({executablePath:'/tmp/chromium',args:['--no-sandbox','--headless=shell','--single-process'].slice(0,2)});const pg=await br.newPage();pg.on('console',m=>console.log('  [page]',m.text()));pg.on('pageerror',e=>console.log('  [err]',e.message));
+if(process.env.SEC)await pg.addInitScript(o=>{globalThis.SEC=o},process.env.SEC);
+if(process.env.PICK)await pg.addInitScript(o=>{globalThis.PICK=JSON.parse(o)},process.env.PICK);
+if(process.env.ONLY!==undefined)await pg.addInitScript(o=>{globalThis.ONLY=o||'none'},process.env.ONLY);
+await pg.goto(`http://localhost:${port}/test/page.html`);
+const M=JSON.parse(fs.readFileSync(new URL('./melodies.json',import.meta.url)));
+for(const j of process.argv.slice(3)){const[name,spec]=j.split('='),[mel,set,bpm,harm,seed,part]=spec.split(':'),t=Date.now();
+ const r=await pg.evaluate(async({m,set,bpm,harm,seed,part})=>{const E=SM.engine;E.base='../sounds/';const o=new OfflineAudioContext(1,1,44100);await E.load(o,E.files?E.files(set,globalThis.PICK||{}):SM.sets[set].load);const a=SM.compose.arrange({bpm:+bpm,key:m.key,notes:m.notes.map(([s,l,p])=>({s,l,p})),style:SM.sets[set].style,seed:+seed,harm:+harm,v:2,alt:SM.sets[set].alt});
+  if(globalThis.ONLY)for(const k in a.ev)if(!ONLY.split('+').includes(k))a.ev[k]=[];const solo=part&&part!=='-'?Object.fromEntries(Object.keys(SM.sets[set].parts).map(k=>[k,part.split('+').includes(k)?1:0])):{};const t9=performance.now();const sc=globalThis.SEC&&a.sections.find(s=>s.id===SEC);const b=await E.render(set,a,{levels:solo,picks:globalThis.PICK||{},...(sc?{from:sc.s,to:sc.s+sc.l,tail:.5}:{})});console.log('렌더만',((performance.now()-t9)/1000).toFixed(1));const n=b.length,x=new Int16Array(n*2);let pk=0;for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++){const v=d[i];pk=Math.max(pk,Math.abs(v));x[i*2+c]=Math.max(-1,Math.min(1,v))*32767}}
+  const u=new Uint8Array(x.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return{b:btoa(s),pk,sec:n/44100,sections:a.sections,bpm:a.bpm,chords:a.chords}},{m:M[mel],set,bpm,harm,seed,part});
+ const d=Buffer.from(r.b,'base64'),h=Buffer.alloc(44);h.write('RIFF');h.writeUInt32LE(36+d.length,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(2,22);h.writeUInt32LE(44100,24);h.writeUInt32LE(176400,28);h.writeUInt16LE(4,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(d.length,40);fs.writeFileSync(`${out}/${name}.wav`,Buffer.concat([h,d]));fs.writeFileSync(`${out}/${name}.json`,JSON.stringify({bpm:r.bpm,sections:r.sections,chords:r.chords}));
+ console.log(process.env.ONLY??'',name,'길이',r.sec.toFixed(0)+'s','최고',r.pk.toFixed(3),'렌더',((Date.now()-t)/1000).toFixed(1)+'s');}
+await br.close();srv.close();

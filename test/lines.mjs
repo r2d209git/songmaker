@@ -1,0 +1,1 @@
+import {open} from './kit.mjs';import fs from 'fs';import {ready} from './setup.mjs';const {p,end}=await open({init:fs.readFileSync('/tmp/song-app/test/fake.js','utf8')});const d=await ready(p);console.log(d.lines.length,d.bpm,JSON.stringify(d.lines[0]));await end();

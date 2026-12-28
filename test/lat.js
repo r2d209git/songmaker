@@ -1,0 +1,3 @@
+// 스피커 박자 소리가 마이크에 담긴 경우 지연을 바로 재는지, 이어폰(안 담김)이면 null인지
+require('../js/mic.js');const sr=48000,H=SM.mic.heard;let s=1;const rnd=()=>(s=s*16807%2147483647)/1073741823.5-1;
+for(const[name,g,noise]of[['스피커',.05,.004],['멀리서 작게',.012,.004],['시끄러움',.03,.02],['이어폰',0,.004],['이어폰+시끄러움',0,.02]]){const out=[];for(const lat of[.04,.12,.23,.33]){const x=new Float32Array(sr*4);for(let i=0;i<x.length;i++)x[i]=rnd()*noise;const at=[.3,.9,1.5,2.1],hi=[true,false,false,false];at.forEach((t,k)=>{const f=[2600,3300][+hi[k]];for(let i=0;i<sr*.03;i++){const v=Math.sin(2*Math.PI*f*i/sr)*Math.exp(-i/sr/.0055)*g,p=((t+lat)*sr|0)+i;x[p]+=v;x[p+400]+=v*.4}});const r=H(x,sr,at,hi);out.push(r===null?'null':((r-lat)*1000).toFixed(1)+'ms')}console.log(name,out.join(' '))}
