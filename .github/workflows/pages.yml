@@ -1,0 +1,51 @@
+# main에 올라온 앱을 GitHub Pages로 배포한다. 앱이 도는 데 필요한 파일만 올린다.
+name: Pages 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 올릴 파일 모으기
+        run: |
+          mkdir _site
+          cp index.html ./*.css _site/
+          cp -r js img sounds voice _site/
+          rm -f _site/sounds/*.json
+          # 사용 조건과 출처 글은 꼭 함께 올린다
+          test -s _site/sounds/LICENSE.txt
+          test -s _site/voice/LICENSE.txt
+          test -s _site/js/lame-LICENSE.txt
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
